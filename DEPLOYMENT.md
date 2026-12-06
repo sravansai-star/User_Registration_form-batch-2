@@ -33,6 +33,15 @@ local testing use Option A, or put the container behind an HTTPS proxy.
 > Free Render instances have an ephemeral disk, so the SQLite file resets on redeploy. That is fine for a demo.
 > For lasting data, attach a persistent disk and set `DATABASE=/var/data/users.db`, or move to PostgreSQL (future enhancement).
 
+## Option E – Vercel
+1. Vercel dashboard → **Add New → Project → Import** your GitHub repo (install the GitHub app if asked).
+2. Framework preset: **Other**. Leave build/output settings empty (`vercel.json` + `index.py` handle it).
+3. Environment Variables: `SECRET_KEY` (long random string), optionally `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+4. Click **Deploy**. Test `https://<project>.vercel.app/health`.
+
+> Vercel is serverless: the database lives in `/tmp` and **resets** when an instance restarts, so registered users
+> are not permanent. Fine for a demo; use Render/Docker (Option B/C) with a disk, or a hosted database, for real use.
+
 ## Option D – Any Procfile host (Railway, Heroku, etc.)
 `Procfile` is included: `web: gunicorn --chdir src wsgi:app`. Set `APP_ENV` and `SECRET_KEY`.
 
